@@ -7,7 +7,7 @@
 
 ## Setup (once)
 
-1. In the [Play Console](https://play.google.com/console) go to **Users and permissions**, invite the service account email (`...@...iam.gserviceaccount.com`) and give it access to Monekin with the **Manage store presence** permission. It can take a few minutes to work.
+1. In Play Console, open **Users and permissions**. Invite the service account email (`...@...iam.gserviceaccount.com`) and grant it **Manage store presence** for the app you manage.
 2. Save its JSON key as `app-marketplaces/play-store/service-account.json` (ignored by git), or set the `PLAY_STORE_KEY` env var to its path. **Never commit it.**
 3. Install the dependencies: `cd app-marketplaces/play-store && dart pub get`.
 

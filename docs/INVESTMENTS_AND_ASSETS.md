@@ -213,7 +213,7 @@ When creating a security you can type a name and, if you are online, get real in
 
 Logos are fetched by ticker and cached, falling back to a generated badge with the ticker letters when there isn't one.
 
-This does not compromise the offline-first promise: requests only happen while you are actively typing in that field, they time out quickly, and every failure degrades to "no results" rather than an error. Nothing syncs, nothing is uploaded, and no financial data ever leaves the device.
+The search sends the text you enter to Yahoo Finance. Selecting a result sends its ticker to Yahoo Finance to look up a quote. Loading a security logo sends its ticker to Financial Modeling Prep. Accounts, transactions, and portfolio quantities stay in the local database. You can enter securities and prices manually when offline.
 
 > **Implementation:** `lib/core/services/market_data/`. `MarketDataProvider` is the abstraction (search / quote / logo), `YahooFinanceProvider` the only implementation, `MarketDataService` the singleton entry point plus the mapping to `SecurityType` and taxonomy ids. It keeps an in-memory negative cache of tickers with no logo so they aren't re-requested every rebuild. `getPriceHistory()` is intentionally unimplemented behind `supportsPriceHistory` — it is the hook for a future price backfill.
 

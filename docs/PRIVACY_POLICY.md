@@ -1,5 +1,7 @@
 **Privacy Policy**
 
+> This policy is for the original Monekin app distributed by Enrique Lozano / Lozin Technologies.
+
 Enrique Lozano/Lozin Technologies built the Monekin app as an Open Source app. This SERVICE is provided by Enrique Lozano/Lozin Technologies at no cost and is intended for use as is.
 
 This page is used to inform visitors regarding my policies with the collection, use, and disclosure of Personal Information if anyone decided to use my Service.

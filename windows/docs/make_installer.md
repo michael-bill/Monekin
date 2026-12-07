@@ -1,5 +1,9 @@
-### Make an `.exe` file from the Windows build
+# Package a Windows installer
 
-Please make sure to follow this [guide](https://medium.com/@fluttergems/packaging-and-distributing-flutter-desktop-apps-the-missing-guide-part-2-windows-0b468d5e9e70) to get the `.exe` file.
+Build the Windows release from the repository root.
 
-Once you follow the guide the first time, you can run the generated `.iss` file
+```powershell
+flutter build windows --release
+```
+
+Open [exe-builder.iss](../exe-builder.iss) in Inno Setup and compile it. The script packages the x64 build and writes `Monekin.exe` to `.releases/Monekin` next to the repository directory. Set the publisher, project URLs, and installer ID in the script before distributing a build from your fork.

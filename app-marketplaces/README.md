@@ -1,6 +1,6 @@
 # Store presence
 
-Our Google Play listing is the first thing most people see of Monekin, and one of the places where we most appreciate your help. Everything in it lives here, so you can improve it with a regular Pull Request:
+This directory contains the store listing files and screenshot tools inherited from the original Monekin project. You can edit the captions and generate screenshots locally.
 
 | I want to... | Edit | Guide |
 | --- | --- | --- |
@@ -8,8 +8,6 @@ Our Google Play listing is the first thing most people see of Monekin, and one o
 | Improve or translate the **captions** of the images | `screenshots/generator/texts/<language>.json` | [generator](screenshots/generator/README.md) |
 | Improve the **design** of the images | `screenshots/generator/slides/*.html` | [generator](screenshots/generator/README.md) |
 | Add a **new language** to the store | All of the above, plus a set in `screenshots/generator/config.json` | [Below](#store-texts) and [generator](screenshots/generator/README.md) |
-
-You don't need any account or key: the maintainers upload the changes to the store once your PR is merged.
 
 ```
 app-marketplaces/

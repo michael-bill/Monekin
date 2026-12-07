@@ -1,63 +1,71 @@
-# Running the Code Locally 🧑‍💻🚀
+# Run Monekin locally
 
-Monekin is fully open-source, allowing you to run it locally on your device. Whether you’re curious about how the app works, planning to contribute, or simply exploring, this guide provides all the steps to get started.
+## Set up Flutter
 
-## Prerequisites 🛠️
+Install the Flutter version in `environment.flutter` in [pubspec.yaml](../pubspec.yaml), using the [Flutter SDK archive](https://docs.flutter.dev/install/archive). Use the Dart SDK bundled with that Flutter version.
 
-Before running Monekin, ensure you have the following tools installed:
+| Target | Setup |
+| --- | --- |
+| Android | Install the Android toolchain, then start an emulator or connect a device with USB debugging enabled. [Android setup](https://docs.flutter.dev/platform-integration/android/setup) |
+| Windows | On a Windows host, install Visual Studio with the **Desktop development with C++** workload. [Windows setup](https://docs.flutter.dev/platform-integration/windows/setup) |
 
-1. **Flutter SDK**: Follow the [official installation guide](https://docs.flutter.dev/get-started/install) to set up Flutter on your system.
-2. **Code Editor (Optional)**: Tools like [Visual Studio Code](https://code.visualstudio.com/) or Android Studio make managing Flutter projects easier.
+Check that Flutter sees your toolchain and device.
 
-## Getting the Project 📂
+```sh
+flutter --version
+flutter doctor -v
+flutter devices
+```
 
-You can choose one of two ways to obtain the project:
+If the Android toolchain check reports a Java error, check the Java binary listed by `flutter doctor -v` and your `JAVA_HOME` setting.
 
-### Option 1: Download as ZIP File (No Git Required)
+## Prepare the project
 
-1. Go to the [Monekin GitHub Repository](https://github.com/enrique-lozano/Monekin).
-2. Click the green **Code** button, then select **Download ZIP**.
-3. Extract the ZIP file to a folder of your choice.
+Clone the repository, or open the root of your existing checkout.
 
-### Option 2: Clone the Repository (Recommended for Contributors)
+```sh
+git clone https://github.com/michael-bill/Monekin.git
+cd Monekin
+```
 
-1. Open a terminal in the folder where you want the project.
-2. Run the following command:
+Install dependencies and generate the Drift, model, and translation files from the repository root.
 
-   ```bash
-   git clone https://github.com/enrique-lozano/Monekin.git
-   ```
-
-## Installing Dependencies 📦
-
-Once you’ve downloaded or cloned the project, navigate to the project directory and install the required dependencies using Flutter:
-
-```bash
-# Install dependencies:
+```sh
 flutter pub get
-
-# Retrieve translations
-dart run slang
+dart run build_runner build
 ```
 
-## Running the App ▶️
+Run code generation again after changing a Drift schema or a model that uses generated code. For translation-only edits, use `dart run slang`.
 
-With the setup complete, you can run the app on a connected device or an emulator:
+## Run the app
 
-```bash
-flutter run
+On Android, use the device ID from `flutter devices` in place of `DEVICE_ID`.
+
+```sh
+flutter run -d DEVICE_ID
 ```
 
-If everything is set up correctly, the app will launch, and you’ll be able to test its features locally.
+If you already use Monekin on that phone, follow the [side-by-side installation guide](../android/README.md#run-alongside-an-existing-installation) first. An emulator also keeps test data separate from your phone.
 
-## Building Your Custom App 🏗️
+On Windows, give the development build its own database file.
 
-Monekin’s open-source nature allows you to create your own customized version of the app for your device. In each of the supported OS directories of this repository (`/android`, `/windows`...), you can find documentation detailing how to build the app yourself.
+```powershell
+flutter run -d windows --dart-define=MONEKIN_DB_NAME=monekin-dev.db
+```
 
-These guides include all the necessary steps to configure, build, and deploy the app tailored to your platform.
+## Run the checks
 
----
+From the repository root, after code generation, run the same analysis and unit/widget tests as [GitHub Actions](../.github/workflows/flutter-checks.yml).
 
-## Tips for Contributing 🤝
+```sh
+dart pub get --directory app-marketplaces/play-store
+flutter analyze --no-fatal-infos
+flutter test
+```
 
-If you’re interested in contributing to Monekin, consider using the Git-based setup and check out our [Code Contribution Guide](https://github.com/enrique-lozano/Monekin/blob/main/docs/CODE_CONTRIBUTING.md). It includes coding standards, tips, and guidelines for submitting pull requests.
+Smoke tests that launch the app are documented in the [integration test guide](../integration_test/README.md).
+
+## Build an installer
+
+- Android APK and app bundle builds are covered in the [Android build guide](../android/README.md#build-a-release).
+- The [Windows installer guide](../windows/docs/make_installer.md) covers building and packaging the app as an `.exe`.

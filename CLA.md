@@ -1,5 +1,7 @@
 # Contributor License Agreement (CLA)
 
+> This is the agreement for contributions submitted to the original Monekin project maintained by Enrique Lozano.
+
 Thank you for your interest in contributing to **Monekin** (the "Project").
 
 This Contributor License Agreement ("Agreement") clarifies the intellectual

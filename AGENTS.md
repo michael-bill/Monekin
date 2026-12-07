@@ -68,7 +68,7 @@ If a skill would be genuinely useful but conflicts on details, adapt its intent 
 - **Persistence**: Local **SQLite** via [`drift`](https://drift.simonbinder.eu/) (offline-first, no backend/cloud).
 - **i18n**: [`slang`](https://github.com/slang-i18n/slang) — JSON sources compiled to Dart. Access via the global `t` object.
 - **Charts**: `fl_chart`. **Icons/SVG**: `flutter_svg`.
-- **Target platforms**: Android and Windows are the shipping targets (Google Play + Microsoft Store). A web DB connection also exists (`drift` WASM). Keep shared code platform-agnostic.
+- **Target platforms**: Android and Windows. A web DB connection also exists (`drift` WASM). Keep shared code platform-agnostic.
 
 ## Code Layout
 
@@ -137,8 +137,8 @@ docs/                         # Contributing, run-locally, commit + branch conve
 | Analyze / lint          | `flutter analyze`                                          |
 | Format                  | `dart format .`                                            |
 | Tests                   | `flutter test`                                             |
-| Code generation (once)  | `dart run build_runner build --delete-conflicting-outputs` |
-| Code generation (watch) | `dart run build_runner watch --delete-conflicting-outputs` |
+| Code generation (once)  | `dart run build_runner build`                              |
+| Code generation (watch) | `dart run build_runner watch`                              |
 | Translations only       | `dart run slang`                                           |
 | Regenerate app icons    | `dart run flutter_launcher_icons`                          |
 

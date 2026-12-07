@@ -53,7 +53,7 @@ Assets are **not** part of any account: physical property stands on its own and 
 
 $L(a,t)$ is the net effect of every counted transaction on the account.
 
-Transactions use **signed** stored `value` (expenses negative, income positive in normal use). **Transfers** net outflows from the origin account and inflows to the destination (using `valueInDestiny` when applicable). **Investment-type** rows (`N`) are the **cash leg** of buys and sells: buying shares removes cash from the ledger and adds it to $H$, so the account total doesn't jump. Pending / voided rows are excluded from statistics in the usual way. Amounts can be converted to a reference currency using rates as of $t$.
+Transactions use **signed** stored `value` (expenses negative, income positive in normal use). **Transfers** net outflows from the origin account and inflows to the destination (using `valueInDestiny` when applicable). **Investment-type** rows (`N`) are the **cash leg** of buys and sells: buying shares removes cash from the ledger and adds it to $H$, so the account total doesn't jump. The ledger excludes pending and voided transactions and recurring templates. Amounts can be converted to a reference currency using rates as of $t$.
 
 > **Implementation:** `TransactionService.getTransactionsValueBalance()` with filters scoped to account $a$ and `maxDate` $t$.
 
@@ -100,7 +100,7 @@ Four consequences are worth spelling out, because they are easy to miss in the a
 - **The opening balance stops mattering** for any date a snapshot covers, since $\text{Ini}$ cancels. Editing it cannot move those balances, which is why the account screen offers *Update snapshot* instead of *Correct balance* for these accounts.
 - **A snapshot is only as right as its cash field.** The snapshot editor prefills the field with the app's own number, so confirming an unchanged snapshot moves nothing.
 
-The same formula applies to every caller (single account, many accounts, net worth, evolution charts, composition). The anchor is always computed against the **unfiltered** ledger (skipping voided and pending rows, as balances do everywhere). It anchors the account itself, so it is not something a `TransactionFilterSet` can exclude. Consequence worth knowing: a balance computed under transaction filters remains an approximation for these accounts.
+The same formula applies to every caller (single account, many accounts, net worth, evolution charts, composition). The anchor uses the full posted ledger, regardless of `TransactionFilterSet`. A balance computed under transaction filters remains an approximation for these accounts.
 
 > **Implementation:** `AccountService._getSnapshotCashAdjustment()`, whose SQL lives in the `@visibleForTesting` `AccountService.snapshotCashAdjustmentQuery()` so the tests and the `v14.sql` backfill check the query the app really runs.
 
